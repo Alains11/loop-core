@@ -4,13 +4,15 @@ The shared core for **The Loop** suite — AI that operates, verifies
 itself, and improves under governance (Operate / Verify / Improve &
 Govern). Every suite repo was carrying its own copy of the same three
 contracts; `loop-core` is the one canonical, stdlib-only implementation
-they can all adopt:
+they can all adopt, plus the plugin marketplace that packages suite
+agents for discovery and local install:
 
 | Module | Contract |
 |---|---|
 | `loop_core.traces` | The trace contract: JSONL events `{trace_id, repo, pillar, event, severity, payload, timestamp}` shared by all pillars. |
 | `loop_core.registry` | Registry-driven model selection: Operate agents run the govern pillar's gate-passed/promoted model, picked up with no code or config change. |
 | `loop_core.chat` | Deterministic snapshot chat: keyword-routed answers over a dashboard snapshot, no model calls, so answers never disagree with the panels. |
+| `loop_core.plugins` | Plugin marketplace: `loop-plugin.json` manifest spec, JSON marketplace index, local install registry (`~/.loop/plugins`), `loop-plugins` CLI. Install copies files only — no downloads, no code execution. |
 
 Python ≥ 3.12, zero runtime dependencies.
 
@@ -69,6 +71,26 @@ registry = load_registry("registry.json")  # normalized, demo-labelled fallback
 | `answer_question(question, snapshot)` | Deterministic answer: totals, pillars, repos, severity, findings, audit, active model/registry, latest activity, help. |
 | `answer_from_snapshot(snapshot, question)` | Snapshot-first alias. |
 | `HELP` | The help text listing answerable topics. |
+
+### `loop_core.plugins`
+
+| Name | Notes |
+|---|---|
+| `validate_manifest(obj)` / `read_manifest(path)` | Manifest spec (`name` slug, semver-ish `version`, `pillar`, `entrypoint` as `module:callable`, `capabilities`, `min_loop_core`, `author`, `license`, `homepage`, optional `source`); normalized copy or `ValueError` naming the violation. Full spec: [`docs/plugins.md`](docs/plugins.md). |
+| `load_index(source=None, timeout=5.0)` | Marketplace index (`{"version": 1, "plugins": [...]}`) from a local file/dir or http(s) URL; `$LOOP_PLUGIN_INDEX`, then `./marketplace/index.json`, then the bundled [`marketplace/index.json`](marketplace/index.json). Never raises: failures return `MarketplaceIndex(plugins=[], error=...)`. |
+| `list_plugins(index, pillar=None)` / `search_plugins(index, query, pillar=None)` / `get_plugin(index, name)` | Discovery over a loaded index. |
+| `install_plugin(dir, install_dir=None, force=False)` / `install_from_index(name, ...)` | Copy a local plugin dir into `~/.loop/plugins` (or `$LOOP_PLUGIN_DIR`) and record it in `installed.json`. Refuses traversal names, symlinks, and overwrites without `force`; `github`/`url` index sources must be cloned first. No code runs on install. |
+| `list_installed(...)` / `uninstall_plugin(name, ...)` | Installed records; removal of files + record. |
+| `load_plugin(name, ...)` | Import an installed entrypoint. **Trusted code only** — the one explicit place plugin code executes. |
+| `is_compatible(manifest)`, `parse_version(v)`, `default_install_dir()` | `min_loop_core` check and helpers. |
+
+```bash
+loop-plugins list --pillar operate
+loop-plugins search email --json
+loop-plugins install ./my-agent            # or a name with a local index source
+loop-plugins installed
+loop-plugins validate marketplace/index.json
+```
 
 All public names are re-exported from `loop_core` (`__version__ = "0.1.0"`).
 

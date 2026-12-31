@@ -5,12 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "loop-core"
 version = "0.1.0"
-description = "Shared core for The Loop suite: trace contract, registry model selection, snapshot chat"
+description = "Shared core for The Loop suite: trace contract, registry model selection, snapshot chat, plugin marketplace"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Al Pierre" }]
 dependencies = []
+
+[project.scripts]
+loop-plugins = "loop_core.plugins_cli:main"
 
 [project.optional-dependencies]
 dev = ["ruff>=0.6.0", "mypy>=1.11.0", "pytest>=8.0"]
