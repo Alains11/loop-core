@@ -1,0 +1,107 @@
+{
+  "plugins": [
+    {
+      "author": "Al Pierre",
+      "capabilities": [
+        "email.read",
+        "email.draft",
+        "calendar.read",
+        "traces.emit"
+      ],
+      "description": "Operate agent for email and calendar workflows across Gmail, Outlook, and Yahoo, with a FastAPI backend and CLI.",
+      "entrypoint": "app.main:main",
+      "homepage": "https://github.com/Alains11/ai-email-admin-agent",
+      "license": "MIT",
+      "min_loop_core": "0.1.0",
+      "name": "ai-email-admin-agent",
+      "pillar": "operate",
+      "source": {
+        "type": "github",
+        "url": "https://github.com/Alains11/ai-email-admin-agent"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "author": "Al Pierre",
+      "capabilities": [
+        "earnings.fetch",
+        "digest.write",
+        "traces.emit"
+      ],
+      "description": "Operate agent that fetches Fortune 500 earnings releases, calculates EPS/revenue beats, and writes a Markdown digest with sector breakdowns.",
+      "entrypoint": "app:main",
+      "homepage": "https://github.com/Alains11/ai-stock-earnings-agent",
+      "license": "MIT",
+      "min_loop_core": "0.1.0",
+      "name": "ai-stock-earnings-agent",
+      "pillar": "operate",
+      "source": {
+        "type": "github",
+        "url": "https://github.com/Alains11/ai-stock-earnings-agent"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "author": "Al Pierre",
+      "capabilities": [
+        "offers.fetch",
+        "cards.analyze",
+        "traces.emit"
+      ],
+      "description": "Operate agent that fetches travel credit card offers from the web and analyzes top cards for maximum value with a local LLM.",
+      "entrypoint": "main:main",
+      "homepage": "https://github.com/Alains11/ai-travel-card-agent",
+      "license": "MIT",
+      "min_loop_core": "0.1.0",
+      "name": "ai-travel-card-agent",
+      "pillar": "operate",
+      "source": {
+        "type": "github",
+        "url": "https://github.com/Alains11/ai-travel-card-agent"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "author": "Al Pierre",
+      "capabilities": [
+        "website.test",
+        "findings.report",
+        "traces.emit"
+      ],
+      "description": "Verify agent: local-first, guardrail-enforced agentic website QA tester that reports findings as Loop traces.",
+      "entrypoint": "qa_agent.cli:main",
+      "homepage": "https://github.com/Alains11/ai-qa-website-tester",
+      "license": "MIT",
+      "min_loop_core": "0.1.0",
+      "name": "ai-qa-website-tester",
+      "pillar": "verify",
+      "source": {
+        "type": "github",
+        "url": "https://github.com/Alains11/ai-qa-website-tester"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "author": "Al Pierre",
+      "capabilities": [
+        "model.train",
+        "model.promote",
+        "registry.write",
+        "traces.emit"
+      ],
+      "description": "Govern agent: local-first LLM fine-tuning and retraining pipeline with gate-passed model promotion into the registry.",
+      "entrypoint": "retrain_pipeline.cli:main",
+      "homepage": "https://github.com/Alains11/ai-model-retrain-pipeline",
+      "license": "MIT",
+      "min_loop_core": "0.1.0",
+      "name": "ai-model-retrain-pipeline",
+      "pillar": "govern",
+      "source": {
+        "type": "github",
+        "url": "https://github.com/Alains11/ai-model-retrain-pipeline"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "version": 1
+}

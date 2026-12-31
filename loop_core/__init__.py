@@ -1,12 +1,40 @@
 """loop-core: the shared core for The Loop suite.
 
-One stdlib-only implementation of the three contracts every suite repo
-was copying: the trace contract (:mod:`loop_core.traces`), registry
-model selection (:mod:`loop_core.registry`), and deterministic snapshot
-chat (:mod:`loop_core.chat`).
+One stdlib-only implementation of the contracts every suite repo was
+copying: the trace contract (:mod:`loop_core.traces`), registry model
+selection (:mod:`loop_core.registry`), deterministic snapshot chat
+(:mod:`loop_core.chat`), and the plugin marketplace
+(:mod:`loop_core.plugins`).
 """
 
 from loop_core.chat import HELP, answer_from_snapshot, answer_question
+from loop_core.plugins import (
+    INDEX_VERSION,
+    INSTALLED_FILENAME,
+    LOOP_CORE_VERSION,
+    MANIFEST_FIELDS,
+    MANIFEST_FILENAME,
+    PLUGIN_DIR_ENV,
+    PLUGIN_INDEX_ENV,
+    REQUIRED_MANIFEST_FIELDS,
+    SOURCE_TYPES,
+    MarketplaceIndex,
+    default_install_dir,
+    get_plugin,
+    install_from_index,
+    install_plugin,
+    is_compatible,
+    list_installed,
+    list_plugins,
+    load_index,
+    load_plugin,
+    parse_version,
+    read_manifest,
+    search_plugins,
+    uninstall_plugin,
+    validate_index,
+    validate_manifest,
+)
 from loop_core.registry import (
     DEFAULT_MODEL,
     DEFAULT_TIMEOUT_SECONDS,
@@ -48,33 +76,58 @@ __all__ = [
     "DEFAULT_TIMEOUT_SECONDS",
     "DEMO_ACTIVE_MODEL",
     "HELP",
+    "INDEX_VERSION",
+    "INSTALLED_FILENAME",
+    "LOOP_CORE_VERSION",
+    "MANIFEST_FIELDS",
+    "MANIFEST_FILENAME",
+    "MarketplaceIndex",
     "PILLARS",
+    "PLUGIN_DIR_ENV",
+    "PLUGIN_INDEX_ENV",
     "REGISTRY_ACTIVE_PATH",
     "REGISTRY_FILE_ENV",
     "REGISTRY_URL_ENV",
+    "REQUIRED_MANIFEST_FIELDS",
     "SENSITIVE_FIELDS",
     "SEVERITIES",
     "SEVERITY_RANK",
+    "SOURCE_TYPES",
     "TRACE_FIELDS",
     "TraceReadResult",
     "__version__",
     "answer_from_snapshot",
     "answer_question",
+    "default_install_dir",
     "emit_trace",
     "find_trace_files",
+    "get_plugin",
+    "install_from_index",
+    "install_plugin",
+    "is_compatible",
+    "list_installed",
+    "list_plugins",
+    "load_index",
+    "load_plugin",
     "load_registry",
     "make_trace",
     "normalize_registry",
     "normalize_trace",
     "parse_timestamp",
+    "parse_version",
+    "read_manifest",
     "read_trace_file",
     "read_traces",
     "read_traces_dir",
     "registry_active_url",
     "registry_model",
     "resolve_model",
+    "search_plugins",
     "select_model",
     "select_model_with_source",
     "sort_traces",
+    "uninstall_plugin",
+    "validate_index",
+    "validate_manifest",
     "validate_trace",
 ]
